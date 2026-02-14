@@ -117,7 +117,11 @@
     .card[data-card="18"] { background: linear-gradient(135deg, #172554 0%, #1E1B4B 100%); }
     .card[data-card="19"] { background: linear-gradient(135deg, #1E1B4B 0%, #1C1917 100%); }
     .card[data-card="20"] { background: linear-gradient(135deg, #1C1917 0%, #0C4A6E 100%); }
-    .card[data-card="21"] { background: linear-gradient(90deg, #FF0000 0%, #FF7F00 16.66%, #FFFF00 33.33%, #00FF00 50%, #0000FF 66.66%, #4B0082 83.33%, #9400D3 100%); }
+    .card[data-card="21"] { background: linear-gradient(135deg, #7C3AED 0%, #2563EB 100%); }
+    .card[data-card="22"] { background: linear-gradient(135deg, #059669 0%, #0D9488 100%); }
+    .card[data-card="23"] { background: linear-gradient(135deg, #D946EF 0%, #7C3AED 100%); }
+    .card[data-card="24"] { background: linear-gradient(135deg, #F97316 0%, #EC4899 100%); }
+    .card[data-card="25"] { background: linear-gradient(90deg, #FF0000 0%, #FF7F00 16.66%, #FFFF00 33.33%, #00FF00 50%, #0000FF 66.66%, #4B0082 83.33%, #9400D3 100%); }
 
     /* Progress Bar */
     .progress-bar {
@@ -523,6 +527,39 @@
       font-size: clamp(13px, 2.5vw, 15px);
       line-height: 1.5;
       opacity: 0.9;
+    }
+
+    /* Idea Card Styles */
+    .idea-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .idea-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      border-left: 3px solid rgba(255,255,255,0.3);
+    }
+    .idea-name {
+      font-size: clamp(16px, 3.5vw, 19px);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .idea-desc {
+      font-size: clamp(13px, 2.5vw, 14px);
+      opacity: 0.75;
+      line-height: 1.45;
+    }
+    .idea-stretch {
+      font-size: clamp(11px, 2vw, 12px);
+      opacity: 0.5;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
   </style>
 </head>
@@ -1142,8 +1179,108 @@
       <div class="tap-hint">tap to continue</div>
     </div>
 
-    <!-- Card 21: Archetype + Summary -->
+    <!-- Card 21: Ideas Transition -->
     <div class="card" data-card="21">
+      <div class="card-content">
+        <div class="fade-up" style="--delay: 0ms">
+          <div class="stat-sublabel">Now that you know the concepts...</div>
+        </div>
+        <div class="fade-up" style="--delay: 400ms">
+          <div style="font-size: clamp(28px, 7vw, 48px); font-weight: 800; line-height: 1.1;">What to<br>build next</div>
+        </div>
+        <div class="fade-up" style="--delay: 700ms">
+          <div class="stat-sublabel" style="max-width: 380px;">Project ideas designed to stretch you beyond your comfort zone. Each one forces you to use skills you've been skipping.</div>
+        </div>
+      </div>
+      <div class="tap-hint">tap to continue</div>
+    </div>
+
+    <!-- Card 22: Ideas - New Platforms -->
+    <div class="card" data-card="22">
+      <div class="card-content">
+        <div class="fade-up" style="--delay: 0ms">
+          <div class="stat-label">Build on new platforms</div>
+          <div class="stat-sublabel" style="margin-top: 4px;">You live in the browser. Break out.</div>
+        </div>
+        <div class="fade-up idea-grid" style="--delay: 300ms">
+          <div class="idea-item" style="border-left-color: #4ADE80;">
+            <div class="idea-name">CLI Tool: Okta Tenant Auditor</div>
+            <div class="idea-desc">A command-line tool that scans an Okta tenant and generates a health report — stale users, unused apps, overprivileged admins. No UI. Just terminal output and JSON export.</div>
+            <div class="idea-stretch">Stretches: CLI architecture, commander.js, file I/O, no-UI thinking</div>
+          </div>
+          <div class="idea-item" style="border-left-color: #22D3EE;">
+            <div class="idea-name">Chrome Extension: MCP Inspector</div>
+            <div class="idea-desc">A browser devtools panel that intercepts and visualizes MCP protocol traffic between Claude and your servers. See tool calls, responses, and timing in real-time.</div>
+            <div class="idea-stretch">Stretches: Browser extension APIs, Chrome DevTools protocol, manifest v3</div>
+          </div>
+          <div class="idea-item" style="border-left-color: #F472B6;">
+            <div class="idea-name">React Native: Caltrain App v2</div>
+            <div class="idea-desc">Rebuild your Kotlin Caltrain app in React Native. Push notifications for delays, offline schedule, live train positions. Ship it to the App Store.</div>
+            <div class="idea-stretch">Stretches: Mobile deployment, push notifications, offline-first, app store process</div>
+          </div>
+        </div>
+      </div>
+      <div class="tap-hint">tap to continue</div>
+    </div>
+
+    <!-- Card 23: Ideas - New Architectures -->
+    <div class="card" data-card="23">
+      <div class="card-content">
+        <div class="fade-up" style="--delay: 0ms">
+          <div class="stat-label">Try new architectures</div>
+          <div class="stat-sublabel" style="margin-top: 4px;">Break out of React → API → Claude.</div>
+        </div>
+        <div class="fade-up idea-grid" style="--delay: 300ms">
+          <div class="idea-item" style="border-left-color: #FBBF24;">
+            <div class="idea-name">Real-Time Collab: Shared Whiteboard</div>
+            <div class="idea-desc">A collaborative whiteboard where multiple users draw simultaneously. Requires WebSocket + conflict resolution + database persistence + user presence indicators.</div>
+            <div class="idea-stretch">Stretches: CRDTs, PostgreSQL, concurrent state, multi-user auth</div>
+          </div>
+          <div class="idea-item" style="border-left-color: #EF4444;">
+            <div class="idea-name">Event-Driven: Okta Log Pipeline</div>
+            <div class="idea-desc">Stream Okta System Log events into a processing pipeline. Filter, enrich, and route events to different destinations (Slack alerts, database, dashboards). No request/response — everything is event-driven.</div>
+            <div class="idea-stretch">Stretches: Message queues, event-driven architecture, background workers, data pipelines</div>
+          </div>
+          <div class="idea-item" style="border-left-color: #818CF8;">
+            <div class="idea-name">Full-Stack: Expense Tracker</div>
+            <div class="idea-desc">A personal expense tracker with PostgreSQL, auth, CI/CD, Sentry monitoring, and Vercel deployment. The goal isn't the app — it's using every production practice from day 1.</div>
+            <div class="idea-stretch">Stretches: All 5 challenges at once — tests, CI/CD, database, monitoring, validation</div>
+          </div>
+        </div>
+      </div>
+      <div class="tap-hint">tap to continue</div>
+    </div>
+
+    <!-- Card 24: Ideas - New Domains -->
+    <div class="card" data-card="24">
+      <div class="card-content">
+        <div class="fade-up" style="--delay: 0ms">
+          <div class="stat-label">Explore new domains</div>
+          <div class="stat-sublabel" style="margin-top: 4px;">45% Okta is a lot. Diversify.</div>
+        </div>
+        <div class="fade-up idea-grid" style="--delay: 300ms">
+          <div class="idea-item" style="border-left-color: #4ADE80;">
+            <div class="idea-name">Creative Coding: Generative Art Gallery</div>
+            <div class="idea-desc">Algorithmic art pieces rendered in Canvas/WebGL. No Okta. No dashboards. Pure visual computation — fractals, particle systems, noise fields. Deploy as a portfolio piece.</div>
+            <div class="idea-stretch">Stretches: Canvas/WebGL, math-heavy algorithms, performance optimization, visual design</div>
+          </div>
+          <div class="idea-item" style="border-left-color: #22D3EE;">
+            <div class="idea-name">Open Source Contribution</div>
+            <div class="idea-desc">Pick one tool you already use (Vitest, Hono, MCP SDK) and contribute a fix or feature. Learn git workflows, code review culture, and how large codebases are structured.</div>
+            <div class="idea-stretch">Stretches: Reading others' code, git branching, PR review process, coding standards</div>
+          </div>
+          <div class="idea-item" style="border-left-color: #F97316;">
+            <div class="idea-name">Hardware + Software: Desk Status Light</div>
+            <div class="idea-desc">A Raspberry Pi or Arduino LED strip that changes color based on your Claude Code status. Green = idle, yellow = thinking, red = error. Bridges your pixel art visualizer into the physical world.</div>
+            <div class="idea-stretch">Stretches: Hardware I/O, embedded systems, serial protocols, physical computing</div>
+          </div>
+        </div>
+      </div>
+      <div class="tap-hint">tap to continue</div>
+    </div>
+
+    <!-- Card 25: Archetype + Summary -->
+    <div class="card" data-card="25">
       <div class="card-content">
         <div class="fade-up" style="--delay: 0ms">
           <div class="stat-sublabel">Your vibe coder trajectory</div>
@@ -1183,7 +1320,7 @@
 
   <script>
     let currentCard = 0;
-    const totalCards = 21;
+    const totalCards = 25;
     const cards = document.querySelectorAll('.card');
     const progressBar = document.querySelector('.progress-bar');
 
