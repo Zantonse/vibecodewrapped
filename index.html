@@ -27,6 +27,11 @@
       height: 100dvh;
       overflow: hidden;
       position: relative;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: pointer;
     }
 
     /* Card Base Styles */
@@ -39,13 +44,14 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 400ms ease, transform 400ms ease;
-      transform: translateY(20px);
+      transform: translateY(20px) scale(0.98);
+      will-change: transform, opacity;
     }
 
     .card.active {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     /* Card Gradients */
@@ -213,6 +219,28 @@
       min-width: 80px;
       text-align: left;
     }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      opacity: 0;
+      color: rgba(255, 255, 255, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+      animation-delay: 1.5s;
+      pointer-events: none;
+    }
+
+    .card.active .tap-hint {
+      opacity: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
   </style>
 </head>
 <body>
@@ -250,6 +278,7 @@
           <div class="stat-sublabel">across 4 different IDEs</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 3: Files -->
@@ -268,6 +297,7 @@
           <div class="stat-sublabel">That's a lot of node_modules</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 4: Tech Stack -->
@@ -302,6 +332,7 @@
           <div class="stat-sublabel" style="margin-top: 24px; font-style: italic;">"TypeScript main with a Python side quest"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 5: IDE Wars -->
@@ -336,6 +367,7 @@
           <div class="stat-sublabel" style="margin-top: 24px; font-style: italic;">"Claude Code was your weapon of choice"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 6: Topic Obsession -->
@@ -354,6 +386,7 @@
           <div class="stat-sublabel" style="font-style: italic;">"You really said least privilege or nothing"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 7: MCP Servers -->
@@ -379,6 +412,7 @@
           <div class="stat-sublabel" style="margin-top: 16px; font-style: italic;">"You didn't just use AI — you gave AI tools"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 8: Biggest Project -->
@@ -414,6 +448,7 @@
           <div class="stat-sublabel" style="margin-top: 16px; max-width: 400px;">A production-grade manager self-service portal, built entirely with Claude Code</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 9: Hackathon Hero -->
@@ -440,6 +475,7 @@
           <div class="stat-sublabel" style="margin-top: 16px; font-style: italic;">"You turned cybersecurity into a video game"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 10: Wildcard Projects -->
@@ -474,6 +510,7 @@
           <div class="stat-sublabel" style="margin-top: 16px; font-style: italic;">"Not everything has to be about identity governance"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 11: The Visualizer -->
@@ -500,6 +537,7 @@
           <div class="stat-sublabel" style="margin-top: 16px; font-style: italic;">"You built a game to watch yourself build games"</div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 12: Personality Archetype -->
@@ -529,6 +567,7 @@
           </div>
         </div>
       </div>
+      <div class="tap-hint">tap to continue</div>
     </div>
 
     <!-- Card 13: Summary / Share Card -->
@@ -573,6 +612,7 @@
           <div style="margin-top: 8px; opacity: 0.3; font-size: 12px;">craigverzosa — vibe coder</div>
         </div>
       </div>
+      <div class="tap-hint" style="cursor: pointer; pointer-events: auto;" onclick="event.stopPropagation(); showCard(0);">tap to replay</div>
     </div>
   </div>
 
